@@ -1,0 +1,23 @@
+services:
+  postgrad-db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ui036_postgraduate
+      POSTGRES_USER: pg_local_owner
+      POSTGRES_PASSWORD: ${PG_DEV_PASSWORD:?set private local database password}
+    ports:
+      - "127.0.0.1:15482:5432"
+    volumes:
+      - postgrad-data:/var/lib/postgresql/data
+    networks: [private]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pg_local_owner -d ui036_postgraduate"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+networks:
+  private:
+    internal: true
+volumes:
+  postgrad-data:

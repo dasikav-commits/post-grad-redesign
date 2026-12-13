@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# UI-04 local runtime (never commit credentials or data)
+/.ui04-runtime/
